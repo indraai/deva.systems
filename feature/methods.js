@@ -49,7 +49,7 @@ export default {
         `client: ${systems.client_name}`,
         '**concerns**',
         concerns.join('\n'),
-        `::end:client:${this.lib.hash(systems)}`,
+        `::end:client:${systems.client_id}`,
         '### Global',
         global.join('\n'),
         '::END:SYSTEMS',

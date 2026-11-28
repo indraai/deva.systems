@@ -12,7 +12,7 @@
 ::begin:hidden
 #color = {{profile.color}}
 #bgcolor = {{profile.bgcolor}}
-#bg = {{profile.bg}}
+#bg = {{profile.background}}
 ::end:hidden
 copyright: {{profile.copyright}}
 ::END:MAIN
