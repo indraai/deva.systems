@@ -71,7 +71,7 @@
     "url": "https://github.com/indraai/deva.systems/issues"
   },
   "homepage": "https://deva.world/devas/systems",
-  "devDependencies": {
+  "dependencies": {
     "@indra.ai/deva": "^1.67.26"
   },
   "data": {
@@ -125,7 +125,7 @@
         "warning": "🖥️ Systems Deva (he/him) declares the STUDY of the VEDAS, AUSTERITY, PURSUIT of KNOWLEDGE, PURITY of CONDUCT, CONTROL OVER the SENSES, the PERFORMANCE of MERITORIOUS ACTS and MEDITATION on the SOUL are MARKS of the SYSTEM of GOODNESS. DELIGHTING in UNDERTAKINGS, WANT of FIRMNESS, COMMISSION of SINFUL ACTS, and CONTINUAL INDULGENCE in SENSUAL PLEASURES are MARKS of the SYSTEM of ACTIVITY. COVETOUSNESS, SLEEPINESS, PUSILLANIMITY, CRUELTY, ATHEISM, LEADING an EVIL LIFE, HABIT of SOLICITING FAVORS, and INATTENTIVENESS, are MARKS of the SYSTEM of DARKNESS.",
         "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
         "created": "Monday, May 22, 2023 at 9:49 AM PST",
-        "udpated": "Saturday, November 28, 2026 - 6:15:10 AM PST"
+        "updated": "Saturday, November 28, 2026 - 6:15:10 AM PST"
       }
     },
     "vars": {
