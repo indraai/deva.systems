@@ -200,7 +200,7 @@ Help lives in Feecting files. `help/main.feecting` is the main help page, with t
 | `onReady` | lifecycle | Reads `this.info().VLA` and prompts `🖥️ Systems Deva Ready > VLA:24296120490769123430`. |
 | `onError` | lifecycle | Prompts `💣 ERROR!`, logs the error, and returns `reject(err)`. |
 
-The `vars` in `package.json` hold the prompt `messages`, the trigger `@SYSTEMS`, an empty `ask.history` array, and an empty `context` object. `func`, `methods`, `listeners`, and `modules` in `index.js` start as empty objects.
+The `vars` in `package.json` hold the prompt `messages`, the trigger `@SYSTEMS`, an empty `ask.history` array, and an empty `context` object. `devas`, `func`, `methods`, `listeners`, and `modules` in `index.js` start as empty objects.
 
 `uid()`, `info()`, `agent()`, and `status()` are Deva Core methods. `uid()` returns an id with `md5`, `sha256`, and `sha512` hash tiers, and a `fingerprint` that is the sha256 of `license`, `client`, `agent`, `machine`, and `core_hash`. `info()` returns the package info. `agent()` returns the Systems Deva agent. `status()` returns the `Systems Deva active since <date>` string.
 
