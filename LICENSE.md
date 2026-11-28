@@ -9,7 +9,7 @@
 **Link:** https://indra.ai  
 **Copyright:** Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 
-This license agreement (“Agreement”) governs the use of the Services Deva (“Software”). By accessing or using the Software, you agree to the terms and conditions set forth below. If you do not agree, you are prohibited from using the Software.
+This license agreement (“Agreement”) governs the use of the Systems Deva (“Software”). By accessing or using the Software, you agree to the terms and conditions set forth below. If you do not agree, you are prohibited from using the Software.
 
 ## Ownership
 

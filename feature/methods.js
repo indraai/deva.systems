@@ -1,9 +1,9 @@
 "use strict";
 // Systems Deva Feature Methods
-// Copyright ©2000-2026 Quinn Arjuna America Michaels; All rights reserved.  
+// Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 // Owner Signature Required For Lawful Use.  
-// Distributed under VLA:52239398612144738303 LICENSE.md
-// Monday, September 14, 2026 - 3:02:54 PM PST
+// Distributed under VLA:24296120490769123430 LICENSE.md
+// Saturday, November 28, 2026 - 6:15:10 AM PST
 
 export default {
   /**************
@@ -12,18 +12,30 @@ export default {
   describe: The global systems feature that installs with every agent
   ***************/
   systems(packet) {
-    this.context('feature');
     return new Promise((resolve, reject) => {
       const systems = this.systems();
       const agent = this.agent();
       const global = [];
-      systems.global.forEach((item,index) => {
-        global.push(`::begin:global:${item.key}:${item.id}`);
-        for (let x in item) {
-          global.push(`${x}: ${item[x]}`);
+
+      const {restricted} = systems.global
+      for (let key in systems.global) {
+        if (key === 'restricted') continue; // continue if key restricted.
+        
+        const item = systems.global[key];
+        if (item && typeof item === 'object') {
+          const blockId = item.id || key;
+          global.push(`::begin:global:${key}:${blockId}`);
+          for (let x in item) {
+            const val = restricted.find(r => r === x.toLowerCase()) ? '*******' : item[x];
+            global.push(`${x}: ${val}`);
+          }
+          global.push(`::end:global:${key}:${blockId}`);
+        } else {
+          const val = restricted.find(r => r === key.toLowerCase()) ? '*******' : item;
+          global.push(`${key}: ${val}`);
         }
-        global.push(`::end:global:${item.key}:${this.lib.hash(item)}`);
-      });
+      }
+
       const concerns = [];
       systems.concerns.forEach((item, index) => {
         concerns.push(`${index + 1}. ${item}`);
@@ -49,7 +61,7 @@ export default {
           data: systems.concerns,
         });
       }).catch(err => {
-        return this.error(err, packet, reject);
+        return this.err(err, packet, reject);
       });
     });
   },

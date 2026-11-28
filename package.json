@@ -70,7 +70,7 @@
   "bugs": {
     "url": "https://github.com/indraai/deva.systems/issues"
   },
-  "homepage": "https://deva.world/devas/sysatems",
+  "homepage": "https://deva.world/devas/systems",
   "devDependencies": {
     "@indra.ai/deva": "^1.67.26"
   },

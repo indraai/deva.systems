@@ -5,7 +5,7 @@
 // Saturday, November 28, 2026 - 6:15:10 AM PST
 
 ::BEGIN:MAIN
-# {{profil.ename}}
+# {{profile.name}}
 
 {{profile}}
 
