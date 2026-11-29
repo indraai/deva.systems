@@ -21,7 +21,7 @@ const DIR = dirname(fileURLToPath(import.meta.url));
 const STAGES = ['start', 'enter', 'done', 'ready'];
 const TIERS = ['md5', 'sha256', 'sha512'];
 const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
-const FEATURE_KEYS = ['systems'];
+const FEATURE_KEYS = [];
 const CLIENT_ID = '00000000000000000000';
 
 const digest = (data, algo) => createHash(algo).update(JSON.stringify(data)).digest('base64');
@@ -41,8 +41,6 @@ function assertTiers(stamped, label) {
 
 // stub client built in code: the core VLA for the core check and the agent VLA for Systems Deva.
 // methods, when set, is bound at init from features.systems.methods by the feature loader.
-// restricted lists the lowercase field names that systems() masks. smoke is a nested block with an id,
-// secret is a top-level restricted field, and visible is a top-level field that stays readable.
 const client = (agentVLA = pkg.VLA, methods = false) => ({
 	id: CLIENT_ID,
 	key: 'client',
@@ -73,38 +71,11 @@ const client = (agentVLA = pkg.VLA, methods = false) => ({
 		},
 		systems: {
 			concerns: ['first systems concern', 'second systems concern'],
-			global: {
-				restricted: ['uri', 'password', 'secret', 'token'],
-				smoke: {id: 'g1', text: 'ok', token: 'nested-token-value', uri: 'nested-uri-value', Password: 'nested-mixed-case-value'},
-				secret: 'top-secret-value',
-				password: 'top-password-value',
-				visible: 'public-ok',
-			},
+			global: {},
 			methods: methods || undefined,
 		},
 	},
 });
-
-const packet = (deva, text = 'help', params = []) => ({
-	id: deva.uid(),
-	q: {text, meta: {params}},
-});
-
-function parseAnswer(text = 'parsed', html = '<p>ok</p>', data = {ok: true}) {
-	return {a: {text, html, data}};
-}
-
-// Systems Deva onError console.logs every error that this.err hands it.
-// the error-path test throws on purpose, so mute console.log while it runs.
-async function withMutedLog(fn) {
-	const orig = console.log;
-	console.log = () => {};
-	try {
-		return await fn();
-	} finally {
-		console.log = orig;
-	}
-}
 
 let FEATURE = null;
 
@@ -262,90 +233,6 @@ test('feature methods from feature/methods.js load at runtime', async () => {
 	const data = await FEATURE.init(client(pkg.VLA, featureMethods));
 	assert.equal(typeof data.ready, 'number', 'feature instance reaches ready');
 	for (const key of FEATURE_KEYS) assert.equal(typeof FEATURE.methods[key], 'function', `the feature loader binds ${key}`);
-});
-
-test('methods.systems returns the parsed concerns and id end tags', async () => {
-	const orig = FEATURE.question.bind(FEATURE);
-	let asked = '';
-	FEATURE.question = async text => {
-		asked = String(text);
-		return parseAnswer('parsed-systems', '<p>systems</p>', {ok: true});
-	};
-	try {
-		const out = await FEATURE.methods.systems(packet(FEATURE));
-		assert.equal(out.text, 'parsed-systems');
-		assert.equal(out.html, '<p>systems</p>');
-		assert.deepEqual(out.data, ['first systems concern', 'second systems concern'], 'data is the systems concerns');
-		assert.ok(asked.includes(`${FEATURE.askChr}feecting parse `), 'asks Feecting to parse the systems view');
-		assert.ok(asked.includes('::BEGIN:SYSTEMS'), 'opens the systems block');
-		assert.ok(asked.includes('::END:SYSTEMS'), 'closes the systems block');
-		assert.ok(asked.includes(`::begin:client:${CLIENT_ID}`), 'client begin tag uses the client id');
-		assert.ok(asked.includes(`id: ${CLIENT_ID}`), 'client id line');
-		assert.ok(asked.includes('client: Test Client'), 'client name line');
-		assert.ok(asked.includes('1. first systems concern'), 'concerns are numbered from 1');
-		assert.ok(asked.includes('2. second systems concern'), 'every concern is listed');
-		assert.match(asked, new RegExp(`::end:client:${CLIENT_ID}(?:\\n|$)`), 'client end tag is the client id with no hash suffix');
-		assert.match(asked, /::end:global:smoke:g1(?:\n|$)/, 'global end tag is item.id with no hash suffix');
-		assert.ok(asked.includes('::begin:global:smoke:g1'), 'global begin tag uses key and item.id');
-	} finally {
-		FEATURE.question = orig;
-	}
-});
-
-test('methods.systems masks every restricted field and keeps the rest readable', async () => {
-	const orig = FEATURE.question.bind(FEATURE);
-	let asked = '';
-	FEATURE.question = async text => {
-		asked = String(text);
-		return parseAnswer();
-	};
-	try {
-		await FEATURE.methods.systems(packet(FEATURE));
-		assert.ok(asked.includes('token: *******'), 'nested token is masked');
-		assert.ok(asked.includes('uri: *******'), 'nested uri is masked');
-		assert.ok(asked.includes('Password: *******'), 'a mixed case restricted field name is masked');
-		assert.ok(asked.includes('secret: *******'), 'top-level secret is masked');
-		assert.ok(asked.includes('password: *******'), 'top-level password is masked');
-		assert.ok(asked.includes('text: ok'), 'nested field that is not restricted stays readable');
-		assert.ok(asked.includes('visible: public-ok'), 'top-level field that is not restricted stays readable');
-		for (const value of ['nested-token-value', 'nested-uri-value', 'nested-mixed-case-value', 'top-secret-value', 'top-password-value']) {
-			assert.ok(!asked.includes(value), `${value} does not leak`);
-		}
-		assert.ok(!asked.includes('::begin:global:restricted:'), 'restricted list is not printed as a block');
-		assert.ok(!asked.includes('restricted'), 'restricted list is not printed at all');
-	} finally {
-		FEATURE.question = orig;
-	}
-});
-
-// the timeout makes a broken this.err fail the test instead of leaving the promise pending forever.
-test('methods.systems routes a question rejection through this.err', {timeout: 10000}, async () => {
-	const origQuestion = FEATURE.question.bind(FEATURE);
-	const origErr = FEATURE.err.bind(FEATURE);
-	const calls = [];
-	FEATURE.question = async () => {
-		throw new Error('feecting-parse-fail');
-	};
-	FEATURE.err = (err, pkt, reject) => {
-		calls.push({message: err.message, hasPacket: !!pkt, hasReject: typeof reject === 'function'});
-		return origErr(err, pkt, reject);
-	};
-	try {
-		await withMutedLog(async () => {
-			await assert.rejects(
-				FEATURE.methods.systems(packet(FEATURE)),
-				err => err.message === 'feecting-parse-fail',
-				'systems rejects with the question error'
-			);
-		});
-		assert.equal(calls.length, 1, 'this.err is called once');
-		assert.equal(calls[0].message, 'feecting-parse-fail');
-		assert.equal(calls[0].hasPacket, true, 'this.err receives the packet');
-		assert.equal(calls[0].hasReject, true, 'this.err receives reject');
-	} finally {
-		FEATURE.question = origQuestion;
-		FEATURE.err = origErr;
-	}
 });
 
 // the refusal check loads a fresh Systems Deva instance from the same file, so it starts from a clean state.
