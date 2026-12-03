@@ -152,7 +152,6 @@ Help lives in Feecting files. `help/main.feecting` is the main help page, with t
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onInit` | lifecycle | Runs `this.license_check(this.license().personal, this.info().VLA)`, then `this.start` if the check passes or `this.stop` if it does not. |
 | `onReady` | lifecycle | Reads `this.info().VLA` and prompts `🖥️ Systems Deva Ready > VLA:32612907449559722898`. |
-| `onError` | lifecycle | Prompts `💣 ERROR!`, logs the error, and returns `reject(err)`. |
 
 The `vars` in `package.json` hold the prompt `messages`, the trigger `@SYSTEMS`, an empty `ask.history` array, and an empty `context` object. `devas`, `func`, `methods`, `listeners`, and `modules` in `index.js` start as empty objects.
 
@@ -168,7 +167,7 @@ The `test` script is `node --test`. The tests build a stub client in code from t
 
 - systems builds as a Deva and waits offline before init
 - systems data has no placeholders left
-- `func`, `methods`, and `listeners` start empty, and `onInit`, `onReady`, and `onError` exist
+- `func`, `methods`, and `listeners` start empty, and `onInit` and `onReady` exist
 - systems comes online and walks to ready
 - systems info matches the package
 - systems agent matches the package
@@ -188,7 +187,7 @@ The `test` script is `node --test`. The tests build a stub client in code from t
 
 | File | What it holds |
 | --- | --- |
-| `index.js` | The Systems Deva: utils, empty `func`, `methods`, `listeners`, and `modules`, and the `onInit`, `onReady`, and `onError` hooks. |
+| `index.js` | The Systems Deva: utils, empty `func`, `methods`, `listeners`, and `modules`, and the `onInit` and `onReady` hooks. |
 | `package.json` | Package info, the package VLA, and the agent and vars data under `data`. |
 | `feature/methods.js` | An empty methods export that the feature loader binds at runtime. |
 | `help/main.feecting` | The main help page and the license block. |
