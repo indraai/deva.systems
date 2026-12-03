@@ -9,7 +9,6 @@ Systems Deva handles all the various systems in Deva.world. It keeps the client'
 - Node.js with npm. Systems Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Systems Deva is an ES module.
 - `@indra.ai/deva` (Deva Core). Systems Deva lists it as a `dependency`.
-- A Feecting agent reachable on the Deva bus if you call the `systems` method. The method hands its output to `#feecting parse`.
 
 ## Install
 
@@ -163,7 +162,9 @@ The `vars` in `package.json` hold the prompt `messages`, the trigger `@SYSTEMS`,
 npm test
 ```
 
-The `test` script is `node --test`. The tests build a stub client in code from the core VLA in `@indra.ai/deva/package.json` and the VLA in this package's `package.json`, so no client file is needed. They use only `node:test` and `node:assert/strict`, and they stub the Feecting ask so no Feecting agent is needed. They cover:
+The `test` script is `node --test`. The tests build a stub client in code from the core VLA in `@indra.ai/deva/package.json` and the VLA in this package's `package.json`, so no client file is needed. They use only `node:test` and `node:assert/strict`. 
+
+They cover:
 
 - systems builds as a Deva and waits offline before init
 - systems data has no placeholders left
