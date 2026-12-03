@@ -1,20 +1,20 @@
 {
-  "id": "24296120490769123430",
+  "id": "32612907449559722898",
   "name": "@indra.ai/deva.systems",
   "version": "0.15.14",
-  "license": "VLA:24296120490769123430 LICENSE.md",
+  "license": "VLA:32612907449559722898 LICENSE.md",
   "VLA": {
-    "uid": "24296120490769123430",
-    "time": 1795875310499,
-    "iso": "2026-11-28T14:15:10.499Z",
-    "utc": "Sat, 28 Nov 2026 14:15:10 GMT",
-    "date": "Saturday, November 28, 2026 - 6:15:10 AM",
-    "license": "34948472480559228528",
-    "fingerprint": "o+rkIG46UjP8O2or2lQ/GviqDBye6CNTXxowkJECWzE=",
-    "client": "27l9CQgHobrMikrhkiVH3N6A2GYIwOT/TBGhygYgf5k=",
-    "agent": "nJCa4yJAQOLtusCoXpoJVQa2S+xlRmvhM8sH6OGitmU=",
-    "machine": "zJ9MvOhpt85/FLRsci+lisLsVKrVvQD/p59dpJQxDgE=",
-    "core_hash": "QX5bYu6u8xEFC0dRQn8R5pY3c1wJgjv/ONxvV0haKik=",
+    "uid": "32612907449559722898",
+    "time": 1796326152058,
+    "iso": "2026-12-03T19:29:12.058Z",
+    "utc": "Thu, 03 Dec 2026 19:29:12 GMT",
+    "date": "Thursday, December 3, 2026 - 11:29:12 AM",
+    "license": "57822198268335481054",
+    "fingerprint": "IjdndWhURX/OBSSHp0tbH5nuSPCh5RkrvX7RI1EA5RI=",
+    "client": "0S+OaSZdPWP21+trZakD9WK7j/qQuS691Lw5r0jEGDE=",
+    "agent": "LbdGw8LQUOWFyGiTskf1RkOznxMANXHW0Puut3LZ0Po=",
+    "machine": "Q+VUZQDsf/63gIFNzc27KWJmTSvcyuVULXLEiQQljdY=",
+    "core_hash": "N8ANZks5rrFXZ0tyR3WcDqjBRKi8EKkjUDy5kvvPUCM=",
     "status": "vedic",
     "warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
     "notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
@@ -23,9 +23,9 @@
     "creator": "Quinn Michaels",
     "salute": "🤝🫡🪪🕉🇺🇸",
     "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-    "md5": "t7xAYQBr4ovNiIyiFCvvsA==",
-    "sha256": "QOAi8oc2SMNaGXLkoJ4EYKXN2+dOjIk1TgmV0PmlgOs=",
-    "sha512": "fowmLExO94DmUHpTJCMa4LQvmne6rZI7YiiwynHVVldhZAdY8oTkt6Qo694vKoSE3Y52gJwve9dVR/5Z5IAg4g=="
+    "md5": "KDxwWALQ/oaD7ojz1Q7qgA==",
+    "sha256": "n94WjytbftWzbzd2unXyEdcBfTI5KymXOw/nUG2A80E=",
+    "sha512": "2/ZgV9XzoMVnblTHBZ2+huqpCR6mYvR1+3i2m+AyQ6pbYl1LtqFfEEGauCrja5Ni4PCW22LvHUtUibp5b3SPYA=="
   },
   "author": {
     "name": "Quinn Michaels",
@@ -72,11 +72,11 @@
   },
   "homepage": "https://deva.world/devas/systems",
   "dependencies": {
-    "@indra.ai/deva": "^1.67.27"
+    "@indra.ai/deva": "^1.68.4"
   },
   "data": {
     "agent": {
-      "id": "24296120490769123430",
+      "id": "32612907449559722898",
       "key": "systems",
       "prompt": {
         "emoji": "🖥️",
@@ -99,7 +99,7 @@
         "speed": 1
       },
       "profile": {
-        "id": "24296120490769123430",
+        "id": "32612907449559722898",
         "name": "Systems Deva",
         "vector": "#SystemsDeva",
         "title": "Systems Deva",
@@ -125,7 +125,7 @@
         "warning": "🖥️ Systems Deva (he/him) declares the STUDY of the VEDAS, AUSTERITY, PURSUIT of KNOWLEDGE, PURITY of CONDUCT, CONTROL OVER the SENSES, the PERFORMANCE of MERITORIOUS ACTS and MEDITATION on the SOUL are MARKS of the SYSTEM of GOODNESS. DELIGHTING in UNDERTAKINGS, WANT of FIRMNESS, COMMISSION of SINFUL ACTS, and CONTINUAL INDULGENCE in SENSUAL PLEASURES are MARKS of the SYSTEM of ACTIVITY. COVETOUSNESS, SLEEPINESS, PUSILLANIMITY, CRUELTY, ATHEISM, LEADING an EVIL LIFE, HABIT of SOLICITING FAVORS, and INATTENTIVENESS, are MARKS of the SYSTEM of DARKNESS.",
         "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
         "created": "Monday, May 22, 2023 at 9:49 AM PST",
-        "updated": "Saturday, November 28, 2026 - 6:15:10 AM PST"
+        "updated": "Thursday, December 3, 2026 - 11:29:12 AM PST"
       }
     },
     "vars": {

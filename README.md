@@ -1,12 +1,14 @@
 # Systems Deva
 
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.systems)](https://www.npmjs.com/package/@indra.ai/deva.systems) [![Tests](https://github.com/indraai/deva.systems/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.systems/actions/workflows/test.yml)
+
 Systems Deva handles all the various systems in Deva.world. It keeps the client's systems data, the concerns and the global systems settings. Its agent key is `systems`. The package entry (`index.js`) exports a ready Deva with empty `func`, `methods`, `listeners`, and `modules`. `feature/methods.js` currently exports no methods. To view the systems client, concerns, and masked globals, ask `#services feature:systems`.
 
 ## Requirements
 
-- Node.js with npm. Systems Deva's `package.json` sets no `engines`. Deva Core 1.67.26 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Systems Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Systems Deva is an ES module.
-- `@indra.ai/deva` `^1.67.26` (Deva Core). Systems Deva lists it as a `dependency`.
+- `@indra.ai/deva (Deva Core). Systems Deva lists it as a `dependency`.
 - A Feecting agent reachable on the Deva bus if you call the `systems` method. The method hands its output to `#feecting parse`.
 
 ## Install
@@ -24,7 +26,7 @@ import SystemsDeva from '@indra.ai/deva.systems';
 A running Deva carries two separate licenses, and each is checked on its own.
 
 - **The core license** comes through the client data as `client.VLA`. Deva Core checks it against the core package's VLA at the start of `init`.
-- **The agent license** comes through the license feature data as `features.license.devas.systems`. Deva Core 1.67.26 checks it against the VLA in Systems Deva's own `package.json` right after the features load and before the start chain. Systems Deva also has an `onInit` of its own, which runs `this.license_check(this.license().personal, this.info().VLA)` and then `this.start` or `this.stop`.
+- **The agent license** comes through the license feature data as `features.license.devas.systems`. Deva Core checks it against the VLA in Systems Deva's own `package.json` right after the features load and before the start chain. Systems Deva also has an `onInit` of its own, which runs `this.license_check(this.license().personal, this.info().VLA)` and then `this.start` or `this.stop`.
 
 The agent check compares the sha256 of the whole VLA object, so every field has to match exactly.
 
@@ -38,7 +40,7 @@ Systems Deva reads two features from the client you pass to `init()`. The featur
 		"concerns": [],
 		"global": {},
 		"devas": {
-			"systems": {"uid": "24296120490769123430"}
+			"systems": {"uid": "32612907449559722898"}
 		}
 	},
 	"systems": {
@@ -69,7 +71,7 @@ const systems = await SystemsDeva.init(client); // client data provided by your 
 console.log(systems.id.uid);
 ```
 
-When the license checks pass, Systems Deva walks start, enter, done and ready. In `onReady` it reads `this.info().VLA` and prompts `🖥️ Systems Deva Ready > VLA:24296120490769123430`.
+When the license checks pass, Systems Deva walks start, enter, done and ready. In `onReady` it reads `this.info().VLA` and prompts `🖥️ Systems Deva Ready > VLA:32612907449559722898`.
 
 To shut it down:
 
@@ -149,7 +151,7 @@ Help lives in Feecting files. `help/main.feecting` is the main help page, with t
 | --- | --- | --- |
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onInit` | lifecycle | Runs `this.license_check(this.license().personal, this.info().VLA)`, then `this.start` if the check passes or `this.stop` if it does not. |
-| `onReady` | lifecycle | Reads `this.info().VLA` and prompts `🖥️ Systems Deva Ready > VLA:24296120490769123430`. |
+| `onReady` | lifecycle | Reads `this.info().VLA` and prompts `🖥️ Systems Deva Ready > VLA:32612907449559722898`. |
 | `onError` | lifecycle | Prompts `💣 ERROR!`, logs the error, and returns `reject(err)`. |
 
 The `vars` in `package.json` hold the prompt `messages`, the trigger `@SYSTEMS`, an empty `ask.history` array, and an empty `context` object. `devas`, `func`, `methods`, `listeners`, and `modules` in `index.js` start as empty objects.
@@ -197,5 +199,5 @@ The `test` script is `node --test`. The tests build a stub client in code from t
 
 Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 Owner Signature Required For Lawful Use.  
-Distributed under VLA:24296120490769123430 LICENSE.md
-Saturday, November 28, 2026 - 6:15:10 AM PST
+Distributed under VLA:32612907449559722898 LICENSE.md
+Thursday, December 3, 2026 - 11:29:12 AM PST
