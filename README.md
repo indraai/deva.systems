@@ -1,6 +1,6 @@
 # Systems Deva
 
-[![npm](https://img.shields.io/npm/v/@indra.ai/deva.systems)](https://www.npmjs.com/package/@indra.ai/deva.systems) [![Tests](https://github.com/indraai/deva.systems/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.systems/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.systems)](https://www.npmjs.com/package/@indra.ai/deva.systems) [![Tests](https://github.com/indraai/deva.systems/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.systems/actions/workflows/test.yml) [![Publish](https://github.com/indraai/deva.systems/actions/workflows/publish.yml/badge.svg)](https://github.com/indraai/deva.systems/actions/workflows/publish.yml)
 
 Systems Deva handles all the various systems in Deva.world. It keeps the client's systems data, the concerns and the global systems settings. Its agent key is `systems`. The package entry (`index.js`) exports a ready Deva with empty `func`, `methods`, `listeners`, and `modules`. `feature/methods.js` currently exports no methods. To view the systems client, concerns, and masked globals, ask `#services feature:systems`.
 

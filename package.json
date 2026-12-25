@@ -72,7 +72,7 @@
   },
   "homepage": "https://deva.world/devas/systems",
   "dependencies": {
-    "@indra.ai/deva": "^1.68.18"
+    "@indra.ai/deva": "^1.68.42"
   },
   "eslintConfig": {
     "parserOptions": {
@@ -124,10 +124,10 @@
         "layout": "default",
         "color": "rgb(120,142,164)",
         "bgcolor": "rgb(0,0,0)",
-        "emoji": "/assets/emoji.png",
-        "avatar": "/assets/avatar.png",
-        "image": "/assets/image.png",
-        "background": "/assets/background.png",
+        "emoji": "/devas/systems/emoji.png",
+        "avatar": "/devas/systems/avatar.png",
+        "image": "/devas/systems/image.png",
+        "background": "/devas/systems/background.png",
         "owner": "Quinn Michaels",
         "creator": "Quinn Michaels",
         "salute": "🤝🫡🖥️🕉️🇺🇸",
