@@ -72,7 +72,7 @@
   },
   "homepage": "https://deva.world/devas/systems",
   "dependencies": {
-    "@indra.ai/deva": "^1.68.42"
+    "@indra.ai/deva": "^1.69.4"
   },
   "eslintConfig": {
     "parserOptions": {
